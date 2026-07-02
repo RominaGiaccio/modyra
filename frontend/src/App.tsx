@@ -27,16 +27,36 @@ function App() {
       });
   }, []);
 
+  const isApiOnline = apiStatus === "ok";
+
   return (
-    <main>
-      <h1>Modyra</h1>
-      <p>AI-powered personal check-in app.</p>
+    <main className="app">
+      <section className="hero-card">
+        <p className="eyebrow">Personal check-in app</p>
 
-      <section>
-        <h2>Backend status</h2>
-        <p>Status: {apiStatus}</p>
+        <h1>Modyra</h1>
 
-        {error && <p>{error}</p>}
+        <p className="description">
+          Track your mood, habits, goals and daily wellbeing patterns with
+          simple check-ins and AI-powered insights.
+        </p>
+
+        <div className="status-card">
+          <span className={isApiOnline ? "status-dot online" : "status-dot"} />
+
+          <div>
+            <p className="status-label">Backend status</p>
+            <p className="status-value">{apiStatus}</p>
+          </div>
+        </div>
+
+        {error && <p className="error-message">{error}</p>}
+
+        <div className="features">
+          <span>Daily check-ins</span>
+          <span>Habit tracking</span>
+          <span>AI insights</span>
+        </div>
       </section>
     </main>
   );
