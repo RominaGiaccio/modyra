@@ -104,6 +104,47 @@ After the initial daily check-in flow is working, the project may include:
 * Mobile-first experience
 * Reminder notifications
 
+## Running Locally
+
+### Prerequisites
+
+* Node.js 20+ (developed with 24) and npm
+* Python 3.11+
+
+Run the backend and the frontend in two separate terminals. The commands below target Linux, macOS and WSL. See the per-package READMEs for more detail: [backend](backend/README.md) and [frontend](frontend/README.md).
+
+### Backend (FastAPI)
+
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
+
+* API: http://127.0.0.1:8000
+* Health check: http://127.0.0.1:8000/health
+* Interactive docs: http://127.0.0.1:8000/docs
+
+### Frontend (React + Vite)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+* App: http://localhost:5173
+
+> The frontend expects the backend at `http://127.0.0.1:8000`, so keep the backend on port 8000.
+
+### Notes for Windows and WSL
+
+* On native Windows (PowerShell), activate the virtual environment with `.\.venv\Scripts\Activate.ps1`.
+* Do not share `.venv` or `node_modules` between Windows and WSL. They contain platform-specific binaries, so recreate them in each environment.
+* On WSL, keep the project inside the Linux filesystem (for example `~/projects`) rather than `/mnt/c`. The app is reachable from the Windows browser at `localhost`.
+
 ## Project Status
 
 This project is currently in early development.
