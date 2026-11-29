@@ -80,9 +80,9 @@ For each daily check-in, the application should store:
 
 * PostgreSQL
 
-## Initial API Ideas
+## API Endpoints
 
-The first backend endpoints may include:
+The daily check-in endpoints are implemented (see [backend/README.md](backend/README.md) for details):
 
 ```txt
 GET /health

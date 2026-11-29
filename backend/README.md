@@ -20,11 +20,24 @@ uvicorn app.main:app --reload --port 8000
 
 ## Endpoints
 
-| Method | Path      | Description        |
-| ------ | --------- | ------------------ |
-| GET    | `/`       | Welcome message    |
-| GET    | `/health` | Health check       |
-| GET    | `/docs`   | Interactive docs   |
+| Method | Path                      | Description                                              |
+| ------ | ------------------------- | -------------------------------------------------------- |
+| GET    | `/`                       | Welcome message                                          |
+| GET    | `/health`                 | Health check                                             |
+| POST   | `/daily-check-ins`        | Submit today's check-in (`409` if already submitted)     |
+| GET    | `/daily-check-ins/today`  | Get today's check-in (`404` if none)                     |
+| GET    | `/daily-check-ins`        | List check-ins, most recent first                        |
+| GET    | `/docs`                   | Interactive docs                                         |
+
+Example request:
+
+```bash
+curl -X POST http://127.0.0.1:8000/daily-check-ins \
+  -H 'Content-Type: application/json' \
+  -d '{"items":{"mood":true,"energy":false,"tiredness":false,"habits":true,"notes":true},"notes":"Good day"}'
+```
+
+`items` accepts only `mood`, `energy`, `tiredness`, `habits` and `notes`. Until authentication is added, every check-in belongs to a fixed user (`user_id = 1`).
 
 ## Database
 
