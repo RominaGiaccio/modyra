@@ -139,6 +139,26 @@ npm run dev
 
 > The frontend expects the backend at `http://127.0.0.1:8000`, so keep the backend on port 8000.
 
+### Daily usage (already installed)
+
+Once the dependencies are installed, start both servers in two terminals from the project root:
+
+```bash
+# Terminal 1: backend
+cd backend && source .venv/bin/activate && uvicorn app.main:app --reload --port 8000
+
+# Terminal 2: frontend
+cd frontend && npm run dev
+```
+
+### Verify it works
+
+```bash
+curl http://127.0.0.1:8000/health   # {"status":"ok"}
+```
+
+Then open http://localhost:5173. The backend status badge should show the backend as available.
+
 ### Notes for Windows and WSL
 
 * On native Windows (PowerShell), activate the virtual environment with `.\.venv\Scripts\Activate.ps1`.

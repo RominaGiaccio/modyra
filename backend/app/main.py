@@ -1,10 +1,24 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+from app import models  # noqa: F401  (registers the tables on Base)
+from app.database import Base, engine
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    # Create the SQLite file and tables on startup if they do not exist.
+    Base.metadata.create_all(bind=engine)
+    yield
+
 
 app = FastAPI(
     title="Modyra API",
     description="API for Modyra, an AI-powered personal check-in app.",
     version="0.1.0",
+    lifespan=lifespan,
 )
 
 origins = [  

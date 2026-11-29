@@ -26,4 +26,8 @@ uvicorn app.main:app --reload --port 8000
 | GET    | `/health` | Health check       |
 | GET    | `/docs`   | Interactive docs   |
 
+## Database
+
+Check-ins are stored in a local SQLite file at `backend/modyra.db`. It is created automatically when the server starts and is ignored by git, so your data stays on your machine. Back it up by copying the file.
+
 CORS allows the Vite dev server at `http://localhost:5173` and `http://127.0.0.1:5173`.
