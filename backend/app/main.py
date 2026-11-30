@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app import models  # noqa: F401  (registers the tables on Base)
 from app.database import Base, engine
-from app.routers import check_ins
+from app.routers import catalog, check_ins
 
 
 @asynccontextmanager
@@ -36,6 +36,7 @@ app.add_middleware(
 )
 
 app.include_router(check_ins.router)
+app.include_router(catalog.router)
 
 
 @app.get("/")

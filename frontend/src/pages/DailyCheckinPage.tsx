@@ -7,12 +7,8 @@ import {
   createCheckIn,
   getTodayCheckIn,
   type CheckIn,
+  type CheckInInput,
 } from "../api";
-
-type CheckinFormData = {
-  items: Record<string, boolean>;
-  notes: string;
-};
 
 export function DailyCheckinPage() {
   const [todayCheckIn, setTodayCheckIn] = useState<CheckIn | null>(null);
@@ -27,9 +23,9 @@ export function DailyCheckinPage() {
   }, []);
 
   // Throws on failure so the form can show the error and re-enable the button.
-  const handleSubmit = async (data: CheckinFormData) => {
+  const handleSubmit = async (data: CheckInInput) => {
     try {
-      setTodayCheckIn(await createCheckIn(data.items, data.notes));
+      setTodayCheckIn(await createCheckIn(data));
     } catch (error) {
       if (error instanceof AlreadySubmittedError) {
         // Another tab or device already saved it: show the saved one.

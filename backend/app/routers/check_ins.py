@@ -35,8 +35,7 @@ def create_check_in(payload: CheckInCreate, db: Session = Depends(get_db)):
         user_id=CURRENT_USER_ID,
         check_in_date=date.today(),
         submitted_at=datetime.now(),
-        items=payload.items,
-        notes=payload.notes,
+        **payload.model_dump(),
     )
     db.add(check_in)
     try:

@@ -89,6 +89,7 @@ GET /health
 POST /daily-check-ins
 GET /daily-check-ins/today
 GET /daily-check-ins
+GET /check-in-catalog
 ```
 
 ## Future Improvements
