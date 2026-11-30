@@ -2,7 +2,7 @@ import { format } from 'date-fns';
 import { CheckCircle2, ArrowLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
 interface SuccessViewProps {
-  onReset: () => void;
+  onReset?: () => void;
   submitTime: Date;
 }
 export function SuccessView({ onReset, submitTime }: SuccessViewProps) {
@@ -42,6 +42,7 @@ export function SuccessView({ onReset, submitTime }: SuccessViewProps) {
         </p>
       </div>
 
+      {onReset &&
       <button
         onClick={onReset}
         className="flex items-center gap-2 text-modyra-accent font-medium hover:text-modyra-accentHover transition-colors py-2 px-4 rounded-full hover:bg-modyra-accent/5">
@@ -49,6 +50,7 @@ export function SuccessView({ onReset, submitTime }: SuccessViewProps) {
         <ArrowLeft size={18} />
         Back to today
       </button>
+      }
     </motion.div>);
 
 }

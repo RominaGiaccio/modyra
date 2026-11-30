@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../api";
 
 type HealthResponse = { 
   status: string; 
@@ -9,7 +10,7 @@ export function BackendStatusBadge() {
   const [error, setError] = useState<string | null>(null); 
 
   useEffect(() => { 
-    fetch("http://127.0.0.1:8000/health")
+    fetch(`${API_URL}/health`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("API response was not ok"); 

@@ -19,6 +19,6 @@ npm install
 
 ## Backend
 
-The app calls the API at `http://127.0.0.1:8000` (see `src/components/BackendStatusBadge.tsx`), so start the [backend](../backend/README.md) on port 8000.
+The app calls the API at `http://127.0.0.1:8000` by default. To use another URL, copy `.env.example` to `.env` and set `VITE_API_URL` (see `src/api.ts`). Start the [backend](../backend/README.md) on port 8000 first. On load, the page asks the API for today's check-in: if one exists it shows the confirmation, otherwise the form.
 
 Do not reuse `node_modules` between Windows and WSL. Delete it and run `npm install` again when switching environments.

@@ -4,7 +4,10 @@ import { ChecklistItem } from './ChecklistItem';
 import { InsightsPreviewCard } from './InsightsPreviewCard';
 import { motion } from 'framer-motion';
 interface CheckinFormProps {
-  onSubmit: (data: any) => void;
+  onSubmit: (data: {
+    items: Record<string, boolean>;
+    notes: string;
+  }) => Promise<void>;
 }
 export function CheckinForm({ onSubmit }: CheckinFormProps) {
   const [items, setItems] = useState<Record<string, boolean>>({
@@ -16,6 +19,7 @@ export function CheckinForm({ onSubmit }: CheckinFormProps) {
   });
   const [notes, setNotes] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const today = new Date();
   const formattedDate = format(today, 'EEEE, MMMM do');
   const handleItemChange = (id: string, checked: boolean) => {
@@ -24,16 +28,18 @@ export function CheckinForm({ onSubmit }: CheckinFormProps) {
       [id]: checked
     }));
   };
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate network request
-    setTimeout(() => {
-      onSubmit({
-        items,
-        notes
-      });
-    }, 800);
+    setError(null);
+    try {
+      await onSubmit({ items, notes });
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'Something went wrong. Please try again.'
+      );
+      setIsSubmitting(false);
+    }
   };
   const checklistConfig = [
   {
@@ -117,6 +123,12 @@ export function CheckinForm({ onSubmit }: CheckinFormProps) {
             
           </div>
         </div>
+
+        {error &&
+        <p role="alert" className="text-sm text-red-500 text-center">
+            {error}
+          </p>
+        }
 
         <button
           type="submit"
